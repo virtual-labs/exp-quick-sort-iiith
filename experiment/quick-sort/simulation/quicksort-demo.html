@@ -34,7 +34,15 @@
           <li>
             Click <b>Setup</b> to draw the canvas and start the experiment.
           </li>
-          <li>Click <b>Next</b> to go ahead with the visualization.</li>
+          <li>
+            Click <b>Next</b> to go ahead with the visualization. The
+            Observations box explains each step.
+          </li>
+          <li>
+            The pivot is the middle element of the subarray. It is moved to the
+            end, the rest of the subarray is partitioned, and the pivot is then
+            moved to its final position.
+          </li>
           <li>
             Click on <b>Reset</b> to reset the experiment and start again.
           </li>
@@ -117,66 +125,27 @@
     <script src="../../assets/js/instruction-box.js"></script>
     <script>
       function handlers() {
-        function isArraySorted() {
-          var values = $("#container .jsavarray li, #container .jsavcanvas li")
-            .map(function () {
-              var value = $.trim($(this).text());
-              return value === "" ? null : Number(value);
-            })
-            .get()
-            .filter(function (value) {
-              return value !== null && !Number.isNaN(value);
-            });
-
-          if (values.length === 0) {
-            return false;
-          }
-
-          for (var i = 1; i < values.length; i++) {
-            if (values[i - 1] > values[i]) {
-              return false;
-            }
-          }
-
-          return true;
-        }
+        // Next is enabled by Setup
+        $("#next").prop("disabled", true).addClass("is-disabled");
 
         $("#setup").click(function () {
-          $("#setup").prop("disabled", true);
-          $("#next").prop("disabled", false).removeClass("is-disabled");
-          displayComment("");
-          commentsQueue = [];
+          clearQuickSortComments();
           $("#arraysize").val(6);
           $("#arrayValues").val("7, 6, 10, 5, 9, 2, 1, 15, 7");
           $("#run").click();
+          $("#setup").prop("disabled", true);
+          $("#next").prop("disabled", false).removeClass("is-disabled");
         });
 
         $("#next").click(function () {
-          if (isArraySorted()) {
-            displayComment("Done sorting - Finished!!");
-            $("#next").prop("disabled", true).addClass("is-disabled");
-            return;
-          }
-
+          // The observation for each step is shown by quicksortAV.js
           $(".jsavforward").click();
-          var nextComment = commentsQueue.shift() || "";
-
-          if (nextComment) {
-            displayComment(nextComment);
-          } else {
-            displayComment("Sorting in progress...");
-          }
-
-          if (isArraySorted()) {
-            displayComment("Done sorting - Finished!!");
-            $("#next").prop("disabled", true).addClass("is-disabled");
-          }
         });
 
         $("#resetArt").click(function () {
           $("#reset").click();
-          displayComment("");
-          commentsQueue = [];
+          $("#setup").prop("disabled", false);
+          $("#next").prop("disabled", true).addClass("is-disabled");
         });
       }
     </script>

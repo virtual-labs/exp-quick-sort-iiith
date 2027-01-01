@@ -36,7 +36,7 @@
       "difficulty": "intermediate"
     },
     {
-      "question": "3. Consider the following Quick Sort pseudo-code. Which pair can be selected for blanks (A) and (B) simultaneously so that values smaller than the pivot go to smaller_array and values greater than or equal to the pivot go to bigger_array?<br><pre><code>quick_sort(array) -> sorted-array:<br>    if array is empty: return array<br>    pivot = choose_pivot_index()<br>    smaller_array = [], bigger_array = []<br>    for i = 1 to sizeof(array):<br>        if (-----A-----):<br>            append array[i] to smaller_array<br>        else if (-----B-----):<br>            append array[i] to bigger_array<br>    return quick_sort(smaller_array) + [array[pivot]] + quick_sort(bigger_array)</code></pre>",
+      "question": "3. Consider the following Quick Sort pseudo-code. Which pair can be selected for blanks (A) and (B) simultaneously so that values smaller than the pivot go to smaller_array and values greater than or equal to the pivot go to bigger_array?<br><pre><code>quick_sort(array) -> sorted-array:<br>    if array is empty: return array<br>    pivot = choose_pivot_index()<br>    smaller_array = [], bigger_array = []<br>    for i = 1 to sizeof(array), skipping i = pivot:<br>        if (-----A-----):<br>            append array[i] to smaller_array<br>        else if (-----B-----):<br>            append array[i] to bigger_array<br>    return quick_sort(smaller_array) + [array[pivot]] + quick_sort(bigger_array)</code></pre>",
       "answers": {
         "a": "array[i] < array[pivot] and array[i] >= array[pivot]",
         "b": "array[i] <= array[pivot] and array[i] > array[pivot]",
@@ -67,24 +67,24 @@
         "c": "Correct. Reasonably balanced partitions give approximately $\\log_2(n)$ recursion levels, with about $O(n)$ partitioning work at each level, resulting in $O(n \\log n)$ average-case time.",
         "d": "Incorrect. The recursion depth can be logarithmic for balanced partitions, but the partitioning work at each level also contributes to the total running time."
       },
-      "difficulty": "intermediate"
+      "difficulty": "beginner"
     },
     {
       "question": "5. What is the worst-case time complexity of Quick Sort when every partition places only one element on one side of the pivot and all remaining elements on the other side?",
       "answers": {
         "a": "$O(n)$",
         "b": "$O(n \\log n)$",
-        "c": "$O(\\log n)$",
-        "d": "$O(n^2)$"
+        "c": "$O(n^2)$",
+        "d": "$O(\\log n)$"
       },
-      "correctAnswer": "d",
+      "correctAnswer": "c",
       "explanations": {
         "a": "Incorrect. The algorithm still performs partitioning work across many recursive levels.",
         "b": "Incorrect. This complexity corresponds to balanced partitioning rather than repeatedly unbalanced partitioning.",
-        "c": "Incorrect. Although recursion depth is related to the number of levels, the total partitioning work is not logarithmic in this case.",
-        "d": "Correct. With one highly unbalanced partition at every level, the work is approximately $n + (n-1) + (n-2) + \\cdots + 1$, which is $O(n^2)$."
+        "c": "Correct. With one highly unbalanced partition at every level, the work is approximately $n + (n-1) + (n-2) + \\cdots + 1$, which is $O(n^2)$.",
+        "d": "Incorrect. Although recursion depth is related to the number of levels, the total partitioning work is not logarithmic in this case."
       },
-      "difficulty": "advanced"
+      "difficulty": "beginner"
     },
     {
       "question": "6. Which statement best describes the auxiliary space complexity of recursive Quick Sort?",
@@ -106,16 +106,16 @@
     {
       "question": "7. Which property of Quick Sort is most directly responsible for its average-case time complexity of $O(n \\log n)$?",
       "answers": {
-        "a": "The array is divided into approximately equal subarrays over successive partitioning steps.",
+        "a": "The algorithm always chooses the smallest element as the pivot.",
         "b": "Every element is compared with every other element exactly once.",
-        "c": "The algorithm always chooses the smallest element as the pivot.",
+        "c": "The array is divided into approximately equal subarrays over successive partitioning steps.",
         "d": "The algorithm performs no comparisons after the first partition."
       },
-      "correctAnswer": "a",
+      "correctAnswer": "c",
       "explanations": {
-        "a": "Correct. When partitions are reasonably balanced, the recursion has about $\\log_2(n)$ levels and each level performs a total of approximately $O(n)$ partitioning work.",
+        "a": "Incorrect. Consistently choosing the smallest element creates highly unbalanced partitions.",
         "b": "Incorrect. Comparing every pair of elements would lead to substantially more work than the average behavior of Quick Sort.",
-        "c": "Incorrect. Consistently choosing the smallest element creates highly unbalanced partitions.",
+        "c": "Correct. When partitions are reasonably balanced, the recursion has about $\\log_2(n)$ levels and each level performs a total of approximately $O(n)$ partitioning work.",
         "d": "Incorrect. Quick Sort continues partitioning its subarrays recursively after the first partition."
       },
       "difficulty": "advanced"

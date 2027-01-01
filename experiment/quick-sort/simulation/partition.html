@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Quick Sort Demo</title>
+    <title>Quick Sort Partition Demo</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
@@ -41,6 +41,10 @@
       <button class="collapsible">Instructions</button>
       <div class="content">
         <ul>
+          <li>
+            The array is partitioned around the pivot 60, which is already at
+            the right end. The Observations box explains each step.
+          </li>
           <li>Click <b>Start</b> to start the experiment.</li>
           <li>Click <b>Next</b> to go ahead with the visualization.</li>
           <li>
@@ -120,19 +124,9 @@
     <script>
       function handlers() {
         $("#start").click(function () {
-          if (commentsQueue.length === 0) {
-            displayComment("Animation complete. Click Reset to start again.");
-            return;
-          }
+          // The observation for each step is shown by quicksortCON.js
           this.value = "Next";
           $(".jsavforward").click();
-          displayComment(commentsQueue.shift());
-
-          // Check if this was the last step
-          if (commentsQueue.length === 0) {
-            $("#start").prop("disabled", true).css("opacity", "0.5");
-            displayComment("Animation complete. Click Reset to start again.");
-          }
         });
 
         $("#resetArt").click(function () {

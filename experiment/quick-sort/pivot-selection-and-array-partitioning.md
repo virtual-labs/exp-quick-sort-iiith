@@ -7,108 +7,112 @@ QuickSort is a **Divide and Conquer algorithm** that works by selecting a 'pivot
 1. **First Element as Pivot**
 
    - Simple to implement
-   - Poor performance on already sorted arrays
+   - Poor performance on arrays that are already sorted or sorted in reverse
 
 2. **Last Element as Pivot**
 
-   - Most commonly used in implementations
-   - Easy to understand and code
+   - Simple to implement, and common in textbook implementations
+   - Also poor on arrays that are already sorted or sorted in reverse
 
-3. **Random Element as Pivot**
+3. **Middle Element as Pivot** (used in this experiment's simulations)
+
+   - Picks the element at index $\lfloor (left + right) / 2 \rfloor$ of the subarray
+   - Works well on arrays that are already sorted or nearly sorted
+
+4. **Random Element as Pivot**
 
    - Provides good average-case performance
-   - Helps avoid worst-case scenarios
+   - Makes the worst case very unlikely for any particular input
 
-4. **Median as Pivot**
-   - Best theoretical choice
-   - Requires additional computation to find median
+5. **Median as Pivot**
+   - Best theoretical choice, because it always splits the subarray into two equal halves
+   - Requires additional computation to find the median (in practice, the median of the first, middle and last elements is often used instead)
 
 #### Pictorial Representation of Pivot Selection
 
-<img src="images/partition-example.png" alt="Pivot Selection Examples"/>
+<img src="images/pivot-selection-strategies.svg" alt="The array 7 6 8 5 2 9 1 with the pivot chosen as the first element 7, the last element 1, the middle element 5, a random element 8, and the median value 6"/>
 
 ---
 
 ### Array Partitioning Process
 
-**Goal:** Given an array and a pivot element, rearrange the array so that:
+**Goal:** Given a subarray and a pivot, rearrange the subarray so that:
 
-- All elements ≤ pivot are on the left
+- All elements less than the pivot are on its left
 - The pivot is in its correct sorted position
-- All elements > pivot are on the right
+- All elements greater than or equal to the pivot are on its right
+
+In this experiment, elements equal to the pivot go to the right part, as in the simulations.
 
 #### Three-Part Division
 
-After partitioning, the array is divided into three sections:
+After partitioning, the subarray is divided into three sections:
 
 | **Partition 1**  | **Partition 2** | **Partition 3**  |
 | ---------------- | --------------- | ---------------- |
-| Elements ≤ pivot | Pivot element   | Elements > pivot |
+| Elements &lt; pivot | Pivot element   | Elements ≥ pivot |
 
 ---
 
 ### Partitioning Algorithm Steps
 
-#### Step 1: Select Pivot
+These are the steps followed by the simulations in this experiment.
 
-Choose a pivot using one of the strategies mentioned above.
+#### Step 1: Select the Pivot and Move It to the End
 
-#### Step 2: Initialize Pointers
+Choose the middle element of the subarray as the pivot and swap it with the last element, so that it is out of the way during partitioning.
 
-- **Low index (i)**: Points to the first element
-- **High index (j)**: Points to the last element (excluding pivot if it's the last element)
+#### Step 2: Initialize the Bounds
 
-#### Step 3: Compare and Move Pointers
+- **Left bound:** the first element of the subarray
+- **Right bound:** the element just before the pivot
 
-**From the left (low index):**
+#### Step 3: Move the Bounds
 
-- If `array[i] ≤ pivot`, move `i` forward
-- If `array[i] > pivot`, stop
+- Move the left bound to the right while its value is **less than** the pivot. It stops at a value greater than or equal to the pivot.
+- Move the right bound to the left while its value is **greater than or equal to** the pivot, without crossing the left bound. It stops at a value less than the pivot.
 
-**From the right (high index):**
+#### Step 4: Swap or Finish
 
-- If `array[j] > pivot`, move `j` backward
-- If `array[j] ≤ pivot`, stop
+- **If the right bound is still to the right of the left bound:** swap the two values and repeat Step 3.
+- **Otherwise the bounds have crossed:** partitioning is complete. The left bound is now at the first position of the right part.
 
-#### Step 4: Swap or Place Pivot
+#### Step 5: Place the Pivot
 
-- **If `i < j`**: Swap `array[i]` and `array[j]`, then repeat Step 3
-- **If `i ≥ j`**: Partitioning is complete, place pivot at correct position
-
-#### Step 5: Recursive Calls
-
-Apply QuickSort recursively to both sub-arrays (left and right of the pivot).
+Swap the pivot (at the end of the subarray) with the value at the left bound. The pivot is now in its final sorted position.
 
 ---
 
 ### Example Walkthrough
 
-**Initial Array:** `[64, 34, 25, 12, 22, 11, 90]`  
-**Pivot:** `90` (last element)
+This is the example shown in the **Demo : Partition** simulation.
 
-1. **Initialize:** `i = 0`, `j = 5` (pointing to 11)
-2. **Compare:** Move pointers until elements need swapping
-3. **Partition:** After processing: `[64, 34, 25, 12, 22, 11, 90]`
-4. **Result:** All elements ≤ 90 are on the left, 90 is in correct position
+**Initial array:** `[76, 6, 57, 88, 85, 42, 83, 73, 48, 60]`, with the pivot `60` already moved to the right end.
+
+1. The left bound starts at index 0 (76) and the right bound at index 8 (48).
+2. 76 ≥ 60, so the left bound stays. 48 &lt; 60, so the right bound stays. Swap them: `[48, 6, 57, 88, 85, 42, 83, 73, 76, 60]`.
+3. The left bound moves past 6 and 57 and stops at 88 (index 3). The right bound moves past 76, 73 and 83 and stops at 42 (index 5). Swap them: `[48, 6, 57, 42, 85, 88, 83, 73, 76, 60]`.
+4. The left bound stops at 85 (index 4). The right bound moves past 88 and 85 to index 3, so the bounds have crossed.
+5. Swap the pivot into index 4: `[48, 6, 57, 42, 60, 88, 83, 73, 76, 85]`. Every value to the left of 60 is smaller than 60, and every value to the right is at least 60.
 
 #### Pictorial Representation of Partitioning Process
 
-<img src="images/pivot-selection.png" alt="Array Partitioning Steps"/>
+<img src="images/partition-steps.svg" alt="The five partitioning steps for the array 76 6 57 88 85 42 83 73 48 60 around the pivot 60"/>
 
 ---
 
 ### Key Points to Remember
 
 ✅ **Partitioning is the core operation** in QuickSort  
-✅ **Pivot choice affects performance** - random selection often works well  
+✅ **Pivot choice affects performance** - a middle or random pivot avoids the worst case on sorted input  
 ✅ **In-place partitioning** uses constant extra space  
-✅ **After partitioning**, pivot is in its final sorted position  
-✅ **Recursively apply** to sub-arrays on both sides of pivot
+✅ **After partitioning**, the pivot is in its final sorted position  
+✅ **Recursively apply** to the subarrays on both sides of the pivot
 
 ---
 
 ### Time Complexity
 
-- **Best/Average Case:** O(n log n) - when pivot divides array roughly equally
-- **Worst Case:** O(n²) - when pivot is always the smallest/largest element
-- **Space Complexity:** O(log n) - due to recursive call stack
+- **Best/Average Case:** $O(n \log n)$ - when the pivot divides the array roughly equally
+- **Worst Case:** $O(n^2)$ - when the pivot is always the smallest or largest element
+- **Space Complexity:** $O(\log n)$ on average, $O(n)$ in the worst case - due to the recursive call stack

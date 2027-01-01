@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="796" viewBox="0 0 720 796" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Quick Sort on 7 6 8 5 2 9 1, one partition per row">
+<rect width="720" height="796" fill="#fff"/>
+<text x="20" y="40" font-size="15">Starting array.</text>
+<rect x="16" y="50" width="372" height="48" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="20" y="54" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="46.0" y="80" text-anchor="middle" font-size="16" fill="#000">7</text>
+<rect x="72" y="54" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="98.0" y="80" text-anchor="middle" font-size="16" fill="#000">6</text>
+<rect x="124" y="54" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="150.0" y="80" text-anchor="middle" font-size="16" fill="#000">8</text>
+<rect x="176" y="54" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="202.0" y="80" text-anchor="middle" font-size="16" fill="#000">5</text>
+<rect x="228" y="54" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="254.0" y="80" text-anchor="middle" font-size="16" fill="#000">2</text>
+<rect x="280" y="54" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="306.0" y="80" text-anchor="middle" font-size="16" fill="#000">9</text>
+<rect x="332" y="54" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="358.0" y="80" text-anchor="middle" font-size="16" fill="#000">1</text>
+<text x="20" y="132" font-size="15">Sort indices 0–6: pivot 5 goes to index 2. Left part: 0–1, right part: 3–6.</text>
+<rect x="16" y="142" width="372" height="48" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="20" y="146" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="46.0" y="172" text-anchor="middle" font-size="16" fill="#000">2</text>
+<rect x="72" y="146" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="98.0" y="172" text-anchor="middle" font-size="16" fill="#000">1</text>
+<rect x="124" y="146" width="52" height="40" fill="#2e7d32" stroke="#333" stroke-width="1.5"/><text x="150.0" y="172" text-anchor="middle" font-size="16" fill="#fff">5</text>
+<rect x="176" y="146" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="202.0" y="172" text-anchor="middle" font-size="16" fill="#000">6</text>
+<rect x="228" y="146" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="254.0" y="172" text-anchor="middle" font-size="16" fill="#000">7</text>
+<rect x="280" y="146" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="306.0" y="172" text-anchor="middle" font-size="16" fill="#000">9</text>
+<rect x="332" y="146" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="358.0" y="172" text-anchor="middle" font-size="16" fill="#000">8</text>
+<text x="20" y="224" font-size="15">Sort indices 0–1: pivot 2 goes to index 1. Left part: 0–0, right part: empty.</text>
+<rect x="16" y="234" width="112" height="48" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="20" y="238" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="46.0" y="264" text-anchor="middle" font-size="16" fill="#000">1</text>
+<rect x="72" y="238" width="52" height="40" fill="#2e7d32" stroke="#333" stroke-width="1.5"/><text x="98.0" y="264" text-anchor="middle" font-size="16" fill="#fff">2</text>
+<rect x="124" y="238" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="150.0" y="264" text-anchor="middle" font-size="16" fill="#000">5</text>
+<rect x="176" y="238" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="202.0" y="264" text-anchor="middle" font-size="16" fill="#000">6</text>
+<rect x="228" y="238" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="254.0" y="264" text-anchor="middle" font-size="16" fill="#000">7</text>
+<rect x="280" y="238" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="306.0" y="264" text-anchor="middle" font-size="16" fill="#000">9</text>
+<rect x="332" y="238" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="358.0" y="264" text-anchor="middle" font-size="16" fill="#000">8</text>
+<text x="20" y="316" font-size="15">Index 0 (1) is a single element, so it is already sorted.</text>
+<rect x="16" y="326" width="60" height="48" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="20" y="330" width="52" height="40" fill="#2e7d32" stroke="#333" stroke-width="1.5"/><text x="46.0" y="356" text-anchor="middle" font-size="16" fill="#fff">1</text>
+<rect x="72" y="330" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="98.0" y="356" text-anchor="middle" font-size="16" fill="#000">2</text>
+<rect x="124" y="330" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="150.0" y="356" text-anchor="middle" font-size="16" fill="#000">5</text>
+<rect x="176" y="330" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="202.0" y="356" text-anchor="middle" font-size="16" fill="#000">6</text>
+<rect x="228" y="330" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="254.0" y="356" text-anchor="middle" font-size="16" fill="#000">7</text>
+<rect x="280" y="330" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="306.0" y="356" text-anchor="middle" font-size="16" fill="#000">9</text>
+<rect x="332" y="330" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="358.0" y="356" text-anchor="middle" font-size="16" fill="#000">8</text>
+<text x="20" y="408" font-size="15">Sort indices 3–6: pivot 7 goes to index 4. Left part: 3–3, right part: 5–6.</text>
+<rect x="172" y="418" width="216" height="48" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="20" y="422" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="46.0" y="448" text-anchor="middle" font-size="16" fill="#000">1</text>
+<rect x="72" y="422" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="98.0" y="448" text-anchor="middle" font-size="16" fill="#000">2</text>
+<rect x="124" y="422" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="150.0" y="448" text-anchor="middle" font-size="16" fill="#000">5</text>
+<rect x="176" y="422" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="202.0" y="448" text-anchor="middle" font-size="16" fill="#000">6</text>
+<rect x="228" y="422" width="52" height="40" fill="#2e7d32" stroke="#333" stroke-width="1.5"/><text x="254.0" y="448" text-anchor="middle" font-size="16" fill="#fff">7</text>
+<rect x="280" y="422" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="306.0" y="448" text-anchor="middle" font-size="16" fill="#000">9</text>
+<rect x="332" y="422" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="358.0" y="448" text-anchor="middle" font-size="16" fill="#000">8</text>
+<text x="20" y="500" font-size="15">Index 3 (6) is a single element, so it is already sorted.</text>
+<rect x="172" y="510" width="60" height="48" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="20" y="514" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="46.0" y="540" text-anchor="middle" font-size="16" fill="#000">1</text>
+<rect x="72" y="514" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="98.0" y="540" text-anchor="middle" font-size="16" fill="#000">2</text>
+<rect x="124" y="514" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="150.0" y="540" text-anchor="middle" font-size="16" fill="#000">5</text>
+<rect x="176" y="514" width="52" height="40" fill="#2e7d32" stroke="#333" stroke-width="1.5"/><text x="202.0" y="540" text-anchor="middle" font-size="16" fill="#fff">6</text>
+<rect x="228" y="514" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="254.0" y="540" text-anchor="middle" font-size="16" fill="#000">7</text>
+<rect x="280" y="514" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="306.0" y="540" text-anchor="middle" font-size="16" fill="#000">9</text>
+<rect x="332" y="514" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="358.0" y="540" text-anchor="middle" font-size="16" fill="#000">8</text>
+<text x="20" y="592" font-size="15">Sort indices 5–6: pivot 9 goes to index 6. Left part: 5–5, right part: empty.</text>
+<rect x="276" y="602" width="112" height="48" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="20" y="606" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="46.0" y="632" text-anchor="middle" font-size="16" fill="#000">1</text>
+<rect x="72" y="606" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="98.0" y="632" text-anchor="middle" font-size="16" fill="#000">2</text>
+<rect x="124" y="606" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="150.0" y="632" text-anchor="middle" font-size="16" fill="#000">5</text>
+<rect x="176" y="606" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="202.0" y="632" text-anchor="middle" font-size="16" fill="#000">6</text>
+<rect x="228" y="606" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="254.0" y="632" text-anchor="middle" font-size="16" fill="#000">7</text>
+<rect x="280" y="606" width="52" height="40" fill="#ffffff" stroke="#333" stroke-width="1.5"/><text x="306.0" y="632" text-anchor="middle" font-size="16" fill="#000">8</text>
+<rect x="332" y="606" width="52" height="40" fill="#2e7d32" stroke="#333" stroke-width="1.5"/><text x="358.0" y="632" text-anchor="middle" font-size="16" fill="#fff">9</text>
+<text x="20" y="684" font-size="15">Index 5 (8) is a single element, so it is already sorted.</text>
+<rect x="276" y="694" width="60" height="48" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="20" y="698" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="46.0" y="724" text-anchor="middle" font-size="16" fill="#000">1</text>
+<rect x="72" y="698" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="98.0" y="724" text-anchor="middle" font-size="16" fill="#000">2</text>
+<rect x="124" y="698" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="150.0" y="724" text-anchor="middle" font-size="16" fill="#000">5</text>
+<rect x="176" y="698" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="202.0" y="724" text-anchor="middle" font-size="16" fill="#000">6</text>
+<rect x="228" y="698" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="254.0" y="724" text-anchor="middle" font-size="16" fill="#000">7</text>
+<rect x="280" y="698" width="52" height="40" fill="#2e7d32" stroke="#333" stroke-width="1.5"/><text x="306.0" y="724" text-anchor="middle" font-size="16" fill="#fff">8</text>
+<rect x="332" y="698" width="52" height="40" fill="#c5e1a5" stroke="#333" stroke-width="1.5"/><text x="358.0" y="724" text-anchor="middle" font-size="16" fill="#000">9</text>
+<text x="20" y="776" font-size="15" font-weight="bold">All elements are in their final positions, so the array is sorted. No concatenation step is needed.</text>
+</svg>

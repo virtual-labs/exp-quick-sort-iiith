@@ -140,17 +140,17 @@
     {
       "question": "9. Why does Quick Sort have $O(n \\log n)$ time when its partitions are balanced?",
       "answers": {
-        "a": "There are approximately $\\log_2(n)$ partitioning levels, and the total partitioning work across each level is $O(n)$.",
+        "a": "The algorithm does not need to process every element during partitioning.",
         "b": "There are $n$ partitioning levels, and each level performs constant work.",
         "c": "The algorithm performs only $\\log_2(n)$ comparisons in total.",
-        "d": "The algorithm does not need to process every element during partitioning."
+        "d": "There are approximately $\\log_2(n)$ partitioning levels, and the total partitioning work across each level is $O(n)$."
       },
-      "correctAnswer": "a",
+      "correctAnswer": "d",
       "explanations": {
-        "a": "Correct. Balanced partitioning reduces the subarray size by roughly half at each level, giving about $\\log_2(n)$ levels, while each level performs a total of $O(n)$ partitioning work.",
+        "a": "Incorrect. The partitioning process must examine the elements in the current subarray to place them on the appropriate side of the pivot.",
         "b": "Incorrect. Balanced recursion does not create $n$ levels; the number of levels grows logarithmically.",
         "c": "Incorrect. Quick Sort performs many more than $\\log_2(n)$ comparisons over the entire execution.",
-        "d": "Incorrect. The partitioning process must examine the elements in the current subarray to place them on the appropriate side of the pivot."
+        "d": "Correct. Balanced partitioning reduces the subarray size by roughly half at each level, giving about $\\log_2(n)$ levels, while each level performs a total of $O(n)$ partitioning work."
       },
       "difficulty": "advanced"
     }
