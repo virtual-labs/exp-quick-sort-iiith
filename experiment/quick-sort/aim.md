@@ -10,6 +10,5 @@ In this module, we will:
   -  See a demonstration of how the algorithm works
   -  Practice the algorithm
   - Solve an exercise!
-  -  Test your conceptual understanding with a short quiz
 
 

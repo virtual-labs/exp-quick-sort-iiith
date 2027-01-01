@@ -71,9 +71,11 @@ $(document).ready(function () {
     });
 
     // Assign a click handler function to the user array
-    userArr.click(function (index) {
-      clickHandler(this, index);
-    });
+    userArr.click(
+      guarded(function (index) {
+        clickHandler(this, index);
+      }),
+    );
 
     resetStateVars();
 
@@ -329,6 +331,27 @@ $(document).ready(function () {
     }
   }
 
+  // JSAV grades a move only after its animations finish. A click made
+  // before that is graded together with the previous move and marked wrong,
+  // so ignore clicks until the previous move has been graded, and make the
+  // student's own moves without animation so each move is graded at once.
+  function guarded(action) {
+    return function () {
+      if (av.isAnimating() || av.container.hasClass("jsavplaying")) {
+        return;
+      }
+      var args = arguments;
+      var self = this;
+      var prevFx = $.fx.off;
+      $.fx.off = true;
+      try {
+        action.apply(self, args);
+      } finally {
+        $.fx.off = prevFx;
+      }
+    };
+  }
+
   // Click handler for all array elements
   function clickHandler(arr, index) {
     if (!partitioned.value()) {
@@ -432,12 +455,26 @@ $(document).ready(function () {
   function partitionButton() {
     // Input validation
     if (pivotIndex.value() === -1) {
-      alert("Select a pivot element");
+      av.umsg("Select the pivot element first.");
+      return;
+    }
+
+    if (partitioned.value()) {
+      av.umsg(
+        "This range has already been partitioned. Click the position where the pivot should go, then click 'Mark Selected as Sorted'.",
+      );
+      return;
+    }
+
+    if (!pivotMoved.value()) {
+      av.umsg("Move the pivot to the end of the subarray before partitioning.");
       return;
     }
 
     if (left.value() === -1 || right.value() === -1) {
-      alert("You must select the range to partition");
+      av.umsg(
+        "Select the left and right endpoints of the range to partition, then click 'Partition'.",
+      );
       return;
     }
 
@@ -465,7 +502,7 @@ $(document).ready(function () {
   function markSortedButton() {
     // Input validation
     if (pivotIndex.value() === -1) {
-      alert("Select an element to mark as sorted");
+      av.umsg("Select an element to mark as sorted.");
       return;
     }
 
@@ -475,8 +512,14 @@ $(document).ready(function () {
     // Mark this as a step to be graded and a step that can be undone (continuous feedback)
     exercise.gradeableStep();
 
-    // Check if array is sorted and show final feedback in the correct Observations area
+    // The exercise is complete only when every element has been marked as
+    // sorted (the values can be in order before that)
     function checkIfSorted(arr) {
+      for (let i = 0; i < arr.size(); i++) {
+        if (!arr.hasClass(i, "sorted")) {
+          return false;
+        }
+      }
       for (let i = 1; i < arr.size(); i++) {
         if (arr.value(i - 1) > arr.value(i)) {
           return false;
@@ -486,18 +529,14 @@ $(document).ready(function () {
     }
     if (checkIfSorted(userArr)) {
       exerciseCompleted = true;
-      console.log("[QS-LOG] Array sorted after mark.");
       // Place message in the main Observations area with green text
       var obs = document.getElementById("qs-observations");
       if (obs) {
-        obs.textContent = "Correct! The array is sorted.";
+        obs.textContent =
+          "Correct! Every element has been marked as sorted. Click Reset for a new array.";
         obs.classList.add("qs-success-message");
-        console.log("[QS-LOG] Success message shown in Observations.");
       } else {
         displayComment("Correct! The array is sorted.");
-        console.log(
-          "[QS-LOG] Success message shown using displayComment fallback.",
-        );
       }
     } else {
       // Remove green class if not sorted
@@ -505,7 +544,6 @@ $(document).ready(function () {
       if (obs) {
         obs.classList.remove("qs-success-message");
       }
-      console.log("[QS-LOG] Array not yet sorted after mark.");
       av.umsg(interpret("av_c1"));
     }
 
@@ -513,8 +551,8 @@ $(document).ready(function () {
   }
 
   // Attach the button handlers
-  $("#partition").click(partitionButton);
-  $("#markSorted").click(markSortedButton);
+  $("#partition").click(guarded(partitionButton));
+  $("#markSorted").click(guarded(markSortedButton));
   $("#model-ans-btn")
     .off("click")
     .on("click", function () {
@@ -588,6 +626,53 @@ $(document).ready(function () {
   // Bind Model Answer button AFTER exercise is ready
 
   // ================= TEXT-BASED MODEL ANSWER =================
+  // Lists every move of the model solution for the current array, using the
+  // same rules as the grading: the pivot is the middle element of the
+  // subarray, it is moved to the end, and equal values go to the right
+  function modelAnswerSteps() {
+    var a = initialArray.slice();
+    var steps = [];
+    function swap(x, y) {
+      var t = a[x];
+      a[x] = a[y];
+      a[y] = t;
+    }
+    function sortRange(i, j) {
+      var p = Math.floor((i + j) / 2);
+      var pv = a[p];
+      steps.push(
+        "Subarray " + i + "–" + j + ": select the pivot " + pv + " (index " + p +
+          ") and click index " + j + " to move it to the end.",
+      );
+      swap(p, j);
+      steps.push(
+        "Select index " + i + " as the left endpoint and index " + (j - 1) +
+          " as the right endpoint, then click 'Partition'.",
+      );
+      var l = i,
+        r = j - 1;
+      while (l <= r) {
+        while (a[l] < pv) l++;
+        while (r >= l && a[r] >= pv) r--;
+        if (r > l) swap(l, r);
+      }
+      var k = l;
+      if (k !== j) {
+        steps.push("Click index " + k + " to move the pivot " + pv + " there.");
+        swap(j, k);
+      }
+      steps.push("Click 'Mark Selected as Sorted' (index " + k + ").");
+      if (k - i > 1) sortRange(i, k - 1);
+      else if (k - i === 1)
+        steps.push("Click index " + i + " (a single value) and mark it as sorted.");
+      if (j - k > 1) sortRange(k + 1, j);
+      else if (j - k === 1)
+        steps.push("Click index " + j + " (a single value) and mark it as sorted.");
+    }
+    sortRange(0, a.length - 1);
+    return steps;
+  }
+
   function showTextModelAnswer() {
     var obs = document.getElementById("qs-observations");
     var panel = document.getElementById("model-answer-panel");
@@ -600,17 +685,14 @@ $(document).ready(function () {
       obs.classList.remove("qs-success-message");
       panel.classList.add("qs-model-answer");
       panel.style.display = "block";
-      panel.innerHTML = `
-      <b>Model Answer – Quick Sort (High-level Steps)</b><br><br>
-
-      <div class="step"><b>Step 1:</b> Choose a pivot element from the array.</div>
-      <div class="step"><b>Step 2:</b> Partition the array using left and right pointers.</div>
-      <div class="step">&nbsp;&nbsp;• Smaller elements move left.</div>
-      <div class="step">&nbsp;&nbsp;• Larger elements move right.</div>
-      <div class="step"><b>Step 3:</b> Place the pivot in its correct sorted position.</div>
-      <div class="step"><b>Step 4:</b> Recursively apply Quick Sort to subarrays.</div>
-      <div class="step"><b>Final:</b> Continue until the array is fully sorted.</div>
-    `;
+      panel.innerHTML =
+        "<b>Model Answer – the moves for this array</b><br>" +
+        "Starting array: [" + initialArray.join(", ") + "]<br><br>" +
+        modelAnswerSteps()
+          .map(function (text, n) {
+            return '<div class="step"><b>' + (n + 1) + ".</b> " + text + "</div>";
+          })
+          .join("");
 
       btn.value = "Hide Model Answer";
       isModelAnswerVisible = true;

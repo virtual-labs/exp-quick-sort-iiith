@@ -254,3 +254,56 @@ input.button-input.is-disabled {
 .qs-model-answer .step {
   margin-bottom: 0.4rem;
 }
+
+/* Legend swatches: keep them visible at every screen width (the vw sizes
+   above became about 1px tall on phones). Scoped to the legend, because the
+   same class names are used on the array cells. */
+.legend span.left,
+.legend span.right,
+.legend span.merge,
+.legend span.selected-pivot,
+.legend span.swapping {
+  min-width: 24px;
+  min-height: 6px;
+  margin-top: 7px;
+}
+.legend span.selected-pivot {
+  outline: 1px solid #8888bb;
+}
+
+/* Phones: no sideways scrolling and less empty space */
+@media (max-width: 768px) {
+  #container,
+  #legend-comment-wrapper,
+  .comment-box,
+  .jsavcanvas {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+  #legend-comment-wrapper {
+    min-height: 0;
+  }
+  .comment-box {
+    height: auto !important;
+    min-height: 80px;
+  }
+  #input-holder label {
+    display: block;
+    margin: 4px 0;
+  }
+  #input-holder #arrayValues {
+    width: 80%;
+    max-width: 250px;
+  }
+}
+
+/* Exercise: the Observations text sits in a second .avcontainer inside the
+   comment box; let it grow with its text instead of scrolling inside a
+   small box */
+.comment-box .avcontainer {
+  overflow: visible !important;
+  height: auto !important;
+  min-height: 0 !important;
+}

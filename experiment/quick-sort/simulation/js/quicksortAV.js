@@ -20,11 +20,35 @@ comments = {
   "av_c18": "Here is a visualization of the entire Quicksort process."
 };
 
-commentsQueue = [];
+// One observation per JSAV step: stepComments[k] is shown when the
+// animation is at step k. The messages follow JSAV's own step counter, so
+// they stay in step with the picture even if Next is clicked during an
+// animation (JSAV ignores such clicks).
+var stepComments = [];
+var pendingComment = "";
+var currentStepIndex = 0;
 
 const displayComment = function(str){
   $('#ins').html(str);
 };
+
+// Add text to the message of the step that is being recorded
+function addComment(text) {
+  pendingComment = pendingComment ? pendingComment + " " + text : text;
+}
+
+// True when the animation is at its last step (or nothing is set up)
+function quickSortAtEnd() {
+  return currentStepIndex >= stepComments.length - 1;
+}
+
+// Clear all recorded observations (used by Setup and Reset)
+function clearQuickSortComments() {
+  stepComments = [];
+  pendingComment = "";
+  currentStepIndex = 0;
+  displayComment("");
+}
 
 /*global alert: true, ODSA, console */
 $(document).ready(function() {
@@ -52,6 +76,16 @@ $(document).ready(function() {
     if (arrValues) {
       ODSA.AV.reset(true);
       av = new JSAV($(".avcontainer"), {settings: settings});
+      stepComments = ["This is the array to be sorted. Click Next to start."];
+      pendingComment = "";
+      currentStepIndex = 0;
+      // Show the observation of the step JSAV is displaying, and disable
+      // Next at the last step
+      av.container.on("jsav-updatecounter", function (e, current) {
+        currentStepIndex = current - 1;
+        displayComment(stepComments[Math.min(currentStepIndex, stepComments.length - 1)] || "");
+        $("#next").prop("disabled", quickSortAtEnd()).toggleClass("is-disabled", quickSortAtEnd());
+      });
 
       // Initialize the original array
       var arr = av.ds.array(arrValues, {indexed: true, layout: arrayLayout.val()});
@@ -60,58 +94,71 @@ $(document).ready(function() {
 
       quicksort(arr, 0, arr.size() - 1);
 
-      //av.umsg(interpret("av_c1"));
-      commentsQueue.push(comments["av_c1"]);
+      // Final step: every element is in its sorted position
+      for (var i = 0; i < arr.size(); i++) {
+        arr.addClass(i, "deemph");
+      }
+      addComment(comments["av_c1"]);
+      step();
       av.recorded(); // mark the end
+      currentStepIndex = 0;
+      displayComment(stepComments[0]);
     }
+  }
+
+  // Record a step together with its observation
+  function step() {
+    stepComments.push(pendingComment);
+    pendingComment = "";
+    av.step();
   }
 
   function quicksort(arr, left, right) {
     //av.umsg(interpret("av_c2"));
-    commentsQueue.push(comments["av_c2"]);
+    addComment(comments["av_c2"]);
 
     var pivotIndex = Math.floor((left + right) / 2);
     arr.addClass(pivotIndex, "processing");
-    av.step();
+    step();
 
     //av.umsg(interpret("av_c3"));
-    commentsQueue.push(comments["av_c3"]);
+    addComment(comments["av_c3"]);
     arr.swapWithStyle(pivotIndex, right);
-    av.step();
+    step();
 
     //av.umsg(interpret("av_c4"));
-    commentsQueue.push(comments["av_c4"]);
+    addComment(comments["av_c4"]);
     arr.setLeftArrow(left);
     arr.setRightArrow(right - 1);
-    av.step();
+    step();
     // finalPivotIndex will be the final position of the pivot
     var finalPivotIndex = partition(arr, left, right - 1, arr.value(right));
 
     //av.umsg(interpret("av_c5"));
-    commentsQueue.push(comments["av_c5"]);
-    av.step();
+    addComment(comments["av_c5"]);
+    step();
 
     //av.umsg(interpret("av_c6"));
-    commentsQueue.push(comments["av_c6"]);
+    addComment(comments["av_c6"]);
     arr.toggleArrow(finalPivotIndex);
     arr.swapWithStyle(right, finalPivotIndex);
     arr.removeClass(finalPivotIndex, "processing");
     arr.addClass(finalPivotIndex, "deemph");
-    av.step();
+    step();
 
     // Sort left partition
     var subArr1 = arr.slice(left, finalPivotIndex);
     if (subArr1.length === 1) {
       //av.umsg(interpret("av_c7"));
-      commentsQueue.push(comments["av_c7"]);
+      addComment(comments["av_c7"]);
       arr.toggleArrow(finalPivotIndex - 1);
-      av.step();
+      step();
       arr.toggleArrow(finalPivotIndex - 1);
       arr.addClass(left, "deemph");
     } else if (subArr1.length > 1) {
       //av.umsg(interpret("av_c8"));
-      commentsQueue.push(comments["av_c8"]);
-      av.step();
+      addComment(comments["av_c8"]);
+      step();
       quicksort(arr, left, finalPivotIndex - 1);
     }
 
@@ -119,15 +166,15 @@ $(document).ready(function() {
     var subArr2 = arr.slice(finalPivotIndex + 1, right + 1);
     if (subArr2.length === 1) {
       //av.umsg(interpret("av_c9"));
-      commentsQueue.push(comments["av_c9"]);
+      addComment(comments["av_c9"]);
       arr.toggleArrow(finalPivotIndex + 1);
-      av.step();
+      step();
       arr.toggleArrow(finalPivotIndex + 1);
       arr.addClass(finalPivotIndex + 1, "deemph");
     } else if (subArr2.length > 1) {
       //av.umsg(interpret("av_c10"));
-      commentsQueue.push(comments["av_c10"]);
-      av.step();
+      addComment(comments["av_c10"]);
+      step();
       quicksort(arr, finalPivotIndex + 1, right);
     }
   }
@@ -138,52 +185,52 @@ $(document).ready(function() {
     while (left <= right) {
       // Move the left bound inwards
       //av.umsg(interpret("av_c11"));
-      commentsQueue.push(comments["av_c11"]);
-      av.step();
+      addComment(comments["av_c11"]);
+      step();
       while (arr.value(left) < pivotVal) {
         //av.umsg(interpret("av_c12"));
-        commentsQueue.push(comments["av_c12"]);
+        addComment(comments["av_c12"]);
         arr.clearLeftArrow(left);
         left++;
         arr.setLeftArrow(left);
-        av.step();
+        step();
       }
 
       arr.highlight(left);
       //av.umsg(interpret("av_c13"));
-      commentsQueue.push(comments["av_c13"]);
-      av.step();
+      addComment(comments["av_c13"]);
+      step();
 
       // Move the right bound inwards
       //av.umsg(interpret("av_c14"));
-      commentsQueue.push(comments["av_c14"]);
-      av.step();
+      addComment(comments["av_c14"]);
+      step();
       // If its desirable to have the right bound continue into sorted sections, replace origLeft with 0
       while ((right > origLeft) && (right >= left) && (arr.value(right) >= pivotVal)) {
         //av.umsg(interpret("av_c15"));
-        commentsQueue.push(comments["av_c15"]);
+        addComment(comments["av_c15"]);
         arr.clearRightArrow(right);
         right--;
         arr.setRightArrow(right);
-        av.step();
+        step();
       }
 
       if (right > left) {
         arr.highlight(right);
         //av.umsg(interpret("av_c13"));
-        commentsQueue.push(comments["av_c13"]);
-        av.step();
+        addComment(comments["av_c13"]);
+        step();
         // Swap highlighted elements
         //av.umsg(interpret("av_c16"));
-        commentsQueue.push(comments["av_c16"]);
+        addComment(comments["av_c16"]);
         arr.swap(left, right);
-        av.step();
+        step();
         arr.unhighlight([left, right]);
       } else {
         //av.umsg(interpret("av_c17"));
-        commentsQueue.push(comments["av_c17"]);
+        addComment(comments["av_c17"]);
         arr.unhighlight(left);
-        av.step();
+        step();
         break;
       }
     }
@@ -204,5 +251,8 @@ $(document).ready(function() {
     evt.preventDefault();
     runIt();
   });
-  $("#reset").click(ODSA.AV.reset);  
+  $("#reset").click(function () {
+    ODSA.AV.reset();
+    clearQuickSortComments();
+  });
 });
