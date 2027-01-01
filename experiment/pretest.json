@@ -36,7 +36,7 @@
       "difficulty": "beginner"
     },
     {
-      "question": "3. You are given the array [9, 5, 3, 8, 1, 2, 10, 11, 8, 12]. Which sequence gives the original 1-based indices of the elements in their order in the sorted array?",
+      "question": "3. You are given the array [9, 5, 3, 8, 1, 2, 10, 11, 8, 12]. Which sequence gives the original 1-based indices of the elements in their order in the sorted array? When two values are equal, the one that appears first in the original array comes first.",
       "answers": {
         "a": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
         "b": "[5, 6, 3, 2, 4, 9, 1, 7, 8, 10]",
@@ -47,7 +47,7 @@
       "explanations": {
         "a": "Incorrect. This sequence is simply the original index order and does not account for sorting.",
         "b": "Correct. The sorted values are 1, 2, 3, 5, 8, 8, 9, 10, 11, 12. Their original 1-based indices are 5, 6, 3, 2, 4, 9, 1, 7, 8, and 10.",
-        "c": "Incorrect. The two occurrences of 8 are not placed in the correct original-index positions in this sequence.",
+        "c": "Incorrect. This sequence lists the two 8s the other way round (index 9 before index 4), but the question requires the 8 that appears first in the original array (index 4) to come first.",
         "d": "Incorrect. This sequence does not place the elements in the correct order of their sorted values."
       },
       "difficulty": "intermediate"
@@ -70,7 +70,7 @@
       "difficulty": "intermediate"
     },
     {
-      "question": "5. Consider the following Quick Sort pseudo-code. Which condition can be used for blank (A) when elements smaller than the pivot are placed in smaller_array?<br><pre><code>quick_sort(array) -> sorted-array:<br>    if array is empty: return array<br>    pivot = choose_pivot_index()<br>    smaller_array = [], bigger_array = []<br>    for i = 1 to sizeof(array):<br>        if (-----A-----):<br>            append array[i] to smaller_array<br>        else if (-----B-----):<br>            append array[i] to bigger_array<br>    return quick_sort(smaller_array) + [array[pivot]] + quick_sort(bigger_array)</code></pre>",
+      "question": "5. Consider the following Quick Sort pseudo-code. Which condition can be used for blank (A) when elements smaller than the pivot are placed in smaller_array?<br><pre><code>quick_sort(array) -> sorted-array:<br>    if array is empty: return array<br>    pivot = choose_pivot_index()<br>    smaller_array = [], bigger_array = []<br>    for i = 1 to sizeof(array), skipping i = pivot:<br>        if (-----A-----):<br>            append array[i] to smaller_array<br>        else if (-----B-----):<br>            append array[i] to bigger_array<br>    return quick_sort(smaller_array) + [array[pivot]] + quick_sort(bigger_array)</code></pre>",
       "answers": {
         "a": "array[i] < array[pivot]",
         "b": "array[i] > array[pivot]",

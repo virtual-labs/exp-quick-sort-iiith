@@ -4,13 +4,13 @@
 
 ### Importance of Sorting in Real Life
 
-Here are the examples where the sorting can be used in real life, to make the data easy to visualize and retreive it faster.
+Here are the examples where the sorting can be used in real life, to make the data easy to visualize and retrieve it faster.
 
-- **Searching** : Binary search enables you to test whether an item is in a dictionary in O (log n) time, once the keys are all sorted. Search pre-processing is perhaps the single most important application of sorting.
+- **Searching** : Binary search enables you to test whether an item is in a dictionary in $O(\log n)$ time, once the keys are all sorted. Search pre-processing is perhaps the single most important application of sorting.
 
 - **Closest pair** : To find the closest pair of numbers. Given a set of n numbers, how do you find the pair of numbers that have the smallest difference between them? After the numbers are sorted, the closest pair of numbers will lie next to each other somewhere in sorted order.
 
-_Example : The dictionary stores words in an alphabetical order so that searching of any word becomes easy (sorting un alphabetical order)._
+_Example : The dictionary stores words in an alphabetical order so that searching of any word becomes easy (sorting in alphabetical order)._
 
 - **Books in library**: In library the books will be sorted according to the name of book or topic so, that we can access them faster.
 
@@ -47,7 +47,7 @@ Example : Merge Sort
 - **Adaptive and Non-adaptive Sorting Algorithm**
 
 Adaptive Sorting Algorithm : A sorting algorithm is said to be adaptive, if it takes advantage of already 'sorted' elements in the list that is to be sorted. That is, while sorting if the source list has some element already sorted, adaptive algorithms will take this into account and will try not to re-order them. <br>
-Example : Bubble Sort and Quick Sort<br>
+Example : Optimized Bubble Sort and Insertion Sort<br>
 
 Non-adaptive Sorting Algorithm : A non-adaptive sorting algorithm does not take advantage of existing order in the input data. It performs the same number of operations regardless of how sorted the input already is.<br>
 
@@ -55,4 +55,4 @@ Example : Selection Sort, Merge Sort and Heap Sort
 
 ### What is Time and Space Complexity ?
 
-Time complexity of an algorithm gives the measure of time taken by it to run as a function of the length of the input. Similarly, Space complexity of an algorithm quantifies the amount of space or memory taken by an algorithm to run as a function of the length of the input. Recall that suppose our input is an array of N elements, and our algorithm iterates through the array once, time complexity will be O(N). If I run two embedded loops to traverse the array N times, time complexity will be O(N2).
+Time complexity of an algorithm gives the measure of time taken by it to run as a function of the length of the input. Similarly, Space complexity of an algorithm quantifies the amount of space or memory taken by an algorithm to run as a function of the length of the input. Recall that suppose our input is an array of N elements, and our algorithm iterates through the array once, time complexity will be $O(N)$. If we run two nested loops to traverse the array N times, time complexity will be $O(N^2)$.
